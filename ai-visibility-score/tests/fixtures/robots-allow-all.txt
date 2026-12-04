@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://example-realtor.com/sitemap_index.xml
