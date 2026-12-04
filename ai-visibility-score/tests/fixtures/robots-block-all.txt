@@ -1,0 +1,3 @@
+# Block every bot
+User-agent: *
+Disallow: /
