@@ -28,14 +28,19 @@ export interface SafeResponse {
   redirects: number;
 }
 
-const g = globalThis as unknown as { __aivsAgent?: Agent };
-function agent(): Agent {
-  g.__aivsAgent ??= new Agent({
-    connect: { lookup: makeSafeLookup() as never, timeout: FETCH_LIMITS.timeoutMs },
+/** HTTP agent whose DNS lookup refuses private addresses on every connection. */
+export function createAgent(lookup = makeSafeLookup()): Agent {
+  return new Agent({
+    connect: { lookup: lookup as never, timeout: FETCH_LIMITS.timeoutMs },
     headersTimeout: FETCH_LIMITS.timeoutMs,
     bodyTimeout: FETCH_LIMITS.timeoutMs,
     keepAliveTimeout: 4_000,
   });
+}
+
+const g = globalThis as unknown as { __aivsAgent?: Agent };
+function agent(): Agent {
+  g.__aivsAgent ??= createAgent();
   return g.__aivsAgent;
 }
 
@@ -90,7 +95,7 @@ export type FetchImpl = typeof undiciFetch;
 
 export async function safeFetch(
   input: string | URL,
-  opts: { accept?: string; fetchImpl?: FetchImpl; limits?: Partial<typeof FETCH_LIMITS> } = {},
+  opts: { accept?: string; fetchImpl?: FetchImpl; dispatcher?: Agent; limits?: Partial<typeof FETCH_LIMITS> } = {},
 ): Promise<SafeResponse> {
   const limits = { ...FETCH_LIMITS, ...opts.limits };
   const doFetch = opts.fetchImpl ?? undiciFetch;
@@ -106,7 +111,7 @@ export async function safeFetch(
           method: 'GET',
           redirect: 'manual',
           signal: controller.signal,
-          dispatcher: opts.fetchImpl ? undefined : agent(),
+          dispatcher: opts.fetchImpl ? undefined : (opts.dispatcher ?? agent()),
           headers: {
             'user-agent': USER_AGENT,
             accept: opts.accept ?? 'text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5',

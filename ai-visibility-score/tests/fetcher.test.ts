@@ -107,3 +107,20 @@ describe('real network guard (no mocks)', () => {
     await expect(safeFetch('http://localhost/')).rejects.toMatchObject({ code: 'blocked_address' });
   });
 });
+
+describe('real undici client + safe lookup (DNS rebinding)', () => {
+  it('refuses to connect when a public-looking name resolves to a private IP', async () => {
+    const { createAgent } = await import('../lib/fetcher');
+    const { makeSafeLookup } = await import('../lib/ssrf');
+    let lookedUp = '';
+    const dispatcher = createAgent(
+      makeSafeLookup((host, _o, cb) => {
+        lookedUp = host;
+        cb(null, [{ address: '127.0.0.1', family: 4 }]);
+      }),
+    );
+    await expect(safeFetch('http://rebind-attack.com/', { dispatcher })).rejects.toMatchObject({ code: 'blocked_address' });
+    expect(lookedUp).toBe('rebind-attack.com');
+    await dispatcher.close();
+  });
+});

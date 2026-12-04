@@ -188,7 +188,10 @@ export interface DeliveryResult {
 /** POST the payload to every configured webhook. Succeeds if at least one accepted it. */
 export async function deliverLead(
   payload: LeadPayload,
-  env: { GHL_WEBHOOK_URL?: string; ZAPIER_WEBHOOK_URL?: string } = process.env,
+  env: { GHL_WEBHOOK_URL?: string; ZAPIER_WEBHOOK_URL?: string } = {
+    GHL_WEBHOOK_URL: process.env.GHL_WEBHOOK_URL,
+    ZAPIER_WEBHOOK_URL: process.env.ZAPIER_WEBHOOK_URL,
+  },
   fetchImpl: typeof fetch = fetch,
 ): Promise<DeliveryResult[]> {
   const targets: { target: DeliveryResult['target']; url: string }[] = [];
