@@ -16,7 +16,11 @@ Before doing any work on the app, extract the archive:
 unzip "copy-of-ai-credit-card-tracker (1).zip" -d ai-credit-card-tracker
 ```
 
-Do not extract it in place at the repo root — the zip's own `README.md` and `.gitignore` would collide with the repo's top-level files. If more app archives are added to this repo later, follow the same pattern: extract each into its own sibling directory rather than merging them at the root.
+Do not extract it in place at the repo root — the zip's own `README.md` and `.gitignore` would collide with the repo's top-level files. ### Other apps in this repo
+
+- `ai-visibility-score/` — Next.js 14 lead-magnet scanner for AI Lead Finders (checked in as source, not a zip). See its own `README.md`; run `npm install && npm test` inside that folder. All scoring rules are in `ai-visibility-score/lib/scoring.ts`, all UI text in `ai-visibility-score/lib/i18n.ts`.
+
+If more app archives are added to this repo later, follow the same pattern: extract each into its own sibling directory rather than merging them at the root.
 
 ## The app: AI Credit Card Tracker
 

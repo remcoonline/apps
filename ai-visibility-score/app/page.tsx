@@ -1,5 +1,8 @@
 import ScoreApp from '@/components/ScoreApp';
 
+// Read CALENDAR_URL / PRIVACY_URL / TERMS_URL at request time, not build time.
+export const dynamic = 'force-dynamic';
+
 function safeUrl(value: string | undefined, fallback: string): string {
   try {
     const u = new URL(value || fallback);

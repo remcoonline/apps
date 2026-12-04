@@ -87,8 +87,8 @@ export default function Results({
 
       {/* Score */}
       <section className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 sm:p-10">
-        <h2 ref={headingRef} tabIndex={-1} className="text-lg font-medium text-slate-700 outline-none">
-          {t.results.scoreFor} <span className="break-all font-bold text-slate-900">{result.domain}</span>
+        <h2 ref={headingRef} tabIndex={-1} className="text-lg font-medium text-slate-700 focus:outline-none focus-visible:outline-none">
+          {t.results.scoreFor} <span className="block break-words font-bold text-slate-900">{result.domain}</span>
         </h2>
         <div className="mt-4">
           <Gauge value={shown} band={result.band} label={String(shown)} sublabel={t.results.outOf} />
