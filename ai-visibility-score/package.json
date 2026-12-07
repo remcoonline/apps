@@ -2,7 +2,7 @@
   "name": "ai-visibility-score",
   "version": "1.0.0",
   "private": true,
-  "description": "AI Visibility Score — free lead-magnet scanner by AI Lead Finders",
+  "description": "AI Visibility Score \u2014 free lead-magnet scanner by AI Lead Finders",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,7 +10,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "smoke": "node scripts/smoke-test.mjs"
   },
   "engines": {
     "node": ">=18.17"

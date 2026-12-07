@@ -140,6 +140,17 @@ A2P audit trail.
 5. Deploy. Then scan 2–3 real sites on the preview URL and submit one test lead to confirm it lands in GHL.
 6. Optional: add a domain such as `score.aileadfinders.com` under **Settings → Domains**.
 
+### Pre-launch test (run against the preview URL)
+
+```bash
+npm run smoke -- https://your-preview.vercel.app                         # security + 4 default sites
+npm run smoke -- https://your-preview.vercel.app kw.com mysite.com      # your own list
+npm run smoke -- https://your-preview.vercel.app --lead you@email.com   # + sends ONE real test lead to GHL
+npm run smoke -- https://your-preview.vercel.app --rate-limit           # + proves the 10/hour limit (uses up your hour)
+```
+
+It checks the page loads and shows your booking link, confirms private and unsafe addresses are refused, scans real sites (score, band, timing, "couldn't check" items), and optionally sends a test lead and confirms a forged score is rejected. If previews use Vercel Authentication, turn it off while testing (Settings → Deployment Protection).
+
 `/api/scan` sets `maxDuration = 30` seconds, which fits Vercel's Hobby and Pro limits.
 Env changes need a redeploy on Vercel.
 
