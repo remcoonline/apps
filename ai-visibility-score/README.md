@@ -39,6 +39,7 @@ npm run dev                  # http://localhost:3000
 | `CALENDAR_URL` | **Yes** | Link for the "Book my free AI audit" button. UTM tags (`utm_source=ai-visibility-score`, `utm_campaign=band-red/yellow/green`) are added automatically. |
 | `PRIVACY_URL` | Yes | Privacy policy link next to the SMS consent box (A2P 10DLC reviewers check this). |
 | `TERMS_URL` | Yes | Terms link next to the SMS consent box. |
+| `FRAME_ANCESTORS` | No | Space-separated sites allowed to embed the app (see 6b). Defaults to aileadfinders.com + GHL domains. Needs a redeploy to change. |
 | `SCAN_SIGNING_SECRET` | Recommended | Random string (`openssl rand -hex 32`). Signs each scan so nobody can post a fake score to your CRM. If unset, leads still arrive but with `scan_verified: false`. |
 
 If neither webhook is set, the lead form returns an error in production (so leads are never
@@ -153,6 +154,20 @@ It checks the page loads and shows your booking link, confirms private and unsaf
 
 `/api/scan` sets `maxDuration = 30` seconds, which fits Vercel's Hobby and Pro limits.
 Env changes need a redeploy on Vercel.
+
+## 6b. Put it on your GoHighLevel website
+
+GHL pages can't run the scanner themselves (it needs a server), so the app runs on Vercel and GHL shows it in an embed.
+
+1. Deploy to Vercel (section 6) and note the URL, e.g. `https://ai-visibility-score.vercel.app` (or a custom domain like `score.aileadfinders.com`).
+2. Open [`embed/ghl-embed.html`](embed/ghl-embed.html) and change the one `APP_URL` line to that URL.
+3. In GHL: **Sites → Websites/Funnels → edit your page → + Add Element → Custom JS/HTML**, paste the whole snippet, save, publish.
+
+The embed hides the app's own header and footer, keeps the English/Spanish toggle, resizes to fit its content (no inner scrollbar), and scrolls the visitor to the results.
+
+**Which sites may embed it:** by default your own domain plus GHL's hosting domains (`aileadfinders.com`, `*.aileadfinders.com`, `*.leadconnectorhq.com`, `*.msgsndr.com`, `*.gohighlevel.com`). If your GHL site uses another domain, add a `FRAME_ANCESTORS` env var in Vercel (space-separated, e.g. `https://mybrand.com https://*.mybrand.com`) and **redeploy**; this list is fixed at build time. Any other site trying to embed it gets a blank frame.
+
+You can also skip the embed and simply link a GHL button to the Vercel URL.
 
 ## 7. Project map
 
